@@ -10,6 +10,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
     <title>Crew | Space tourism</title>
     <script type="module" src="./src/main.ts"></script>
+    <script type="module" src="./src/crew.ts"></script>
   </head>
   <body data-page="crew">
     <header class="site-header">
@@ -74,8 +75,83 @@
         </nav>
       </dialog>
     </header>
-    <main id="main">
-      <!-- Crew content -->
+    <main id="main" class="crew wrapper">
+      <h1 class="page-title">
+        <span class="page-title__index" aria-hidden="true">02</span>Meet your crew
+      </h1>
+      <div class="crew__layout">
+        <div
+          class="crew__panel"
+          id="crew-panel"
+          role="tabpanel"
+          aria-labelledby="tab-crew-0"
+          tabindex="0"
+          data-panel
+        >
+          <h2 class="crew__heading">
+            <span class="crew__role" data-field="role">Commander</span>
+            <span class="crew__name" data-field="name">Douglas Hurley</span>
+          </h2>
+          <p class="crew__bio" data-field="bio">
+            Douglas Gerald Hurley is an American engineer, former Marine Corps pilot and former NASA
+            astronaut. He launched into space for the third time as commander of Crew Dragon Demo-2.
+          </p>
+        </div>
+        <div class="crew-dots" role="tablist" aria-label="Crew members" data-tabs>
+          <button
+            class="crew-dots__dot"
+            id="tab-crew-0"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="crew-panel"
+          >
+            <span class="visually-hidden">Commander Douglas Hurley</span>
+          </button>
+          <button
+            class="crew-dots__dot"
+            id="tab-crew-1"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="crew-panel"
+            tabindex="-1"
+          >
+            <span class="visually-hidden">Mission Specialist Mark Shuttleworth</span>
+          </button>
+          <button
+            class="crew-dots__dot"
+            id="tab-crew-2"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="crew-panel"
+            tabindex="-1"
+          >
+            <span class="visually-hidden">Pilot Victor Glover</span>
+          </button>
+          <button
+            class="crew-dots__dot"
+            id="tab-crew-3"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="crew-panel"
+            tabindex="-1"
+          >
+            <span class="visually-hidden">Flight Engineer Anousheh Ansari</span>
+          </button>
+        </div>
+        <picture class="crew__image">
+          <source type="image/webp" srcset="./assets/crew/image-douglas-hurley.webp" />
+          <img
+            src="./assets/crew/image-douglas-hurley.png"
+            alt="Douglas Hurley"
+            width="514"
+            height="700"
+          />
+        </picture>
+      </div>
     </main>
   </body>
 </html>

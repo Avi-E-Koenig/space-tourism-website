@@ -1,0 +1,159 @@
+@use '../global/tokens' as *;
+@use '../global/type';
+
+// Crew: role, name, bio and dot tabs above the photo, centred on mobile and
+// tablet. Desktop: text and dots on the left (dots at the bottom), the photo
+// on the right.
+.crew {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding-block: var(--space-24);
+
+  // Tablet: the photo runs off the bottom edge, as in the design
+  @include mq($bp-tablet) {
+    padding-block: var(--space-40) 0;
+  }
+
+  @include mq($bp-desktop) {
+    padding-block: var(--space-48);
+  }
+}
+
+.crew__layout {
+  display: grid;
+  flex: 1;
+  grid-template-rows: auto auto 1fr;
+  column-gap: var(--space-32);
+  justify-items: center;
+  padding-block-start: var(--space-40);
+  text-align: center;
+
+  @include mq($bp-desktop) {
+    grid-template-rows: 1fr auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: start;
+    padding-block-start: 0;
+    text-align: start;
+  }
+}
+
+.crew__panel {
+  display: grid;
+  gap: var(--space-24);
+  max-width: 32rem; // 512px
+
+  @include mq($bp-desktop) {
+    align-content: center;
+    align-self: stretch;
+    max-width: 40rem; // 640px
+  }
+}
+
+.crew__heading {
+  display: grid;
+  gap: var(--space-8);
+  color: var(--color-white);
+
+  @include mq($bp-tablet) {
+    gap: var(--space-16);
+  }
+}
+
+.crew__role {
+  opacity: 0.5;
+
+  @include type.serif(1.125rem);
+
+  @include mq($bp-tablet) {
+    font-size: 1.5rem;
+  }
+
+  @include mq($bp-desktop) {
+    font-size: 2rem;
+  }
+}
+
+.crew__name {
+  @include type.serif(1.5rem);
+
+  @include mq($bp-tablet) {
+    font-size: 2.5rem;
+  }
+
+  @include mq($bp-desktop) {
+    font-size: 3.5rem;
+  }
+}
+
+.crew-dots {
+  display: flex;
+  gap: var(--space-16);
+
+  // The design's bio box ends with blank lines (2 on mobile, 1 on tablet),
+  // which push the dots down: 24px gap + the blank lines
+  margin-block-start: 4.875rem; // 78px
+
+  @include mq($bp-tablet) {
+    margin-block-start: 3.75rem; // 60px
+  }
+
+  @include mq($bp-desktop) {
+    gap: var(--space-40);
+    margin-block: 0 var(--space-48);
+  }
+}
+
+.crew-dots__dot {
+  width: 0.625rem; // 10px
+  aspect-ratio: 1;
+  background-color: var(--color-white);
+  border-radius: 50%;
+  opacity: 0.174;
+  transition: opacity 0.2s;
+
+  @include mq($bp-desktop) {
+    width: 0.9375rem; // 15px
+  }
+
+  &:hover {
+    opacity: 0.5;
+  }
+
+  &[aria-selected='true'] {
+    opacity: 1;
+  }
+}
+
+// Mobile: centred in the space under the dots. Tablet: right under them.
+// Desktop: centred in the right half.
+.crew__image {
+  display: grid;
+  align-self: center;
+  justify-content: center;
+  margin-block-start: var(--space-32);
+
+  @include mq($bp-tablet) {
+    align-self: start;
+  }
+
+  img {
+    height: 21.25rem; // 340px
+    width: auto;
+
+    @include mq($bp-tablet) {
+      height: 35rem; // 560px
+    }
+
+    @include mq($bp-desktop) {
+      height: 42.25rem; // 676px
+    }
+  }
+
+  @include mq($bp-desktop) {
+    grid-row: 1 / -1;
+    grid-column: 2;
+    place-self: center;
+    margin-block-start: 0;
+  }
+}
