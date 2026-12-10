@@ -1,0 +1,110 @@
+@use '../global/tokens' as *;
+@use '../global/type';
+
+// Home: intro text and the big EXPLORE circle. Stacked and centred on mobile
+// and tablet. On desktop, two 540px columns at the bottom of the screen, the
+// circle centred on the text block.
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-24) var(--space-48);
+  text-align: center;
+
+  @include mq($bp-tablet) {
+    padding-block: var(--space-128);
+  }
+
+  @include mq($bp-desktop) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 33.75rem));
+    place-content: end space-between;
+    align-items: center;
+    text-align: start;
+  }
+}
+
+.home-hero__text {
+  --flow-space: var(--space-24);
+
+  max-width: 33.75rem; // 540px
+
+  @include mq($bp-tablet) {
+    max-width: 32rem; // 512px
+  }
+
+  @include mq($bp-desktop) {
+    max-width: 33.75rem;
+  }
+}
+
+.home-hero__title {
+  display: grid;
+  gap: var(--space-24);
+}
+
+.home-hero__eyebrow {
+  display: block;
+
+  @include type.condensed(1rem, 0.15em);
+
+  @include mq($bp-tablet) {
+    @include type.condensed(1.75rem, 0.25rem);
+  }
+}
+
+.home-hero__title-main {
+  display: block;
+  color: var(--color-white);
+
+  @include type.serif(5rem);
+
+  @include mq($bp-tablet) {
+    font-size: 9rem; // 144px
+  }
+}
+
+// Mobile: the circle sits in the middle of the space under the text
+.home-hero__action {
+  display: grid;
+  flex: 1;
+  place-items: center;
+
+  @include mq($bp-tablet) {
+    flex: 0;
+  }
+
+  @include mq($bp-desktop) {
+    justify-items: end;
+  }
+}
+
+// Hover: a translucent 88px ring grows around the circle
+.explore {
+  display: grid;
+  place-items: center;
+  width: 9rem; // 144px
+  aspect-ratio: 1;
+  color: var(--color-blue-900);
+  background-color: var(--color-white);
+  border-radius: 50%;
+  transition:
+    box-shadow 0.3s,
+    color 0.3s;
+
+  @include type.serif(1.125rem);
+
+  &:hover {
+    color: rgb(11 13 23 / 50%);
+    box-shadow: 0 0 0 var(--ring, 2.75rem) var(--color-white-10);
+  }
+
+  @include mq($bp-tablet) {
+    --ring: 5.5rem; // 88px
+
+    width: 17rem; // 272px
+    font-size: 2rem;
+  }
+}
