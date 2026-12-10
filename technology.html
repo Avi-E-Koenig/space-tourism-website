@@ -10,6 +10,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
     <title>Technology | Space tourism</title>
     <script type="module" src="./src/main.ts"></script>
+    <script type="module" src="./src/technology.ts"></script>
   </head>
   <body data-page="technology">
     <header class="site-header">
@@ -74,8 +75,79 @@
         </nav>
       </dialog>
     </header>
-    <main id="main">
-      <!-- Technology content -->
+    <main id="main" class="tech">
+      <h1 class="page-title wrapper">
+        <span class="page-title__index" aria-hidden="true">03</span>Space launch 101
+      </h1>
+      <div class="tech__layout">
+        <div class="tech__content">
+          <div class="tech-numbers" role="tablist" aria-label="Technology" data-tabs>
+            <button
+              class="tech-numbers__number"
+              id="tab-tech-0"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="tech-panel"
+            >
+              1<span class="visually-hidden"> Launch vehicle</span>
+            </button>
+            <button
+              class="tech-numbers__number"
+              id="tab-tech-1"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="tech-panel"
+              tabindex="-1"
+            >
+              2<span class="visually-hidden"> Spaceport</span>
+            </button>
+            <button
+              class="tech-numbers__number"
+              id="tab-tech-2"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="tech-panel"
+              tabindex="-1"
+            >
+              3<span class="visually-hidden"> Space capsule</span>
+            </button>
+          </div>
+          <div
+            class="tech__panel"
+            id="tech-panel"
+            role="tabpanel"
+            aria-labelledby="tab-tech-0"
+            tabindex="0"
+            data-panel
+          >
+            <h2 class="tech__heading">
+              <span class="tech__eyebrow">The terminology…</span>
+              <span class="tech__name" data-field="name">Launch vehicle</span>
+            </h2>
+            <p class="tech__description" data-field="description">
+              A launch vehicle or carrier rocket is a rocket-propelled vehicle used to carry a
+              payload from Earth's surface to space, usually to Earth orbit or beyond. Our WEB-X
+              carrier rocket is the most powerful in operation. Standing 150 metres tall, it's quite
+              an awe-inspiring sight on the launch pad!
+            </p>
+          </div>
+        </div>
+        <picture class="tech__image">
+          <source
+            media="(min-width: 64em)"
+            srcset="./assets/technology/image-launch-vehicle-portrait.jpg"
+          />
+          <img
+            src="./assets/technology/image-launch-vehicle-landscape.jpg"
+            alt="Launch vehicle"
+            width="768"
+            height="310"
+          />
+        </picture>
+      </div>
     </main>
   </body>
 </html>

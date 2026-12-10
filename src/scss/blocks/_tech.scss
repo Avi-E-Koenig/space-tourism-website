@@ -1,0 +1,177 @@
+@use '../global/tokens' as *;
+@use '../global/type';
+
+// Technology: full-width landscape photo, then the numbered tabs and text,
+// centred (mobile, tablet). Desktop: vertical numbers, text, and a portrait
+// photo that runs to the right edge of the screen.
+.tech {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding-block: var(--space-24) var(--space-48);
+
+  @include mq($bp-tablet) {
+    padding-block: var(--space-40);
+  }
+
+  @include mq($bp-desktop) {
+    padding-block: var(--space-48);
+  }
+}
+
+.tech__layout {
+  display: grid;
+  flex: 1;
+  grid-template-areas:
+    'image'
+    'numbers'
+    'panel';
+  grid-template-rows: 1fr auto auto;
+  justify-items: center;
+  text-align: center;
+
+  // Left edge lines up with the 1110px content column; the photo bleeds
+  // right. The text side never gets narrower than 635px (as in the design).
+  @include mq($bp-desktop) {
+    grid-template: 'content image' auto / minmax(39.6875rem, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-32);
+    align-items: center;
+    padding-inline-start: max(var(--gutter), (100% - var(--content-max)) / 2);
+    text-align: start;
+  }
+}
+
+// Numbers and text: their own grid items below desktop (so the photo can
+// sit above them), a row on desktop
+.tech__content {
+  display: contents;
+
+  @include mq($bp-desktop) {
+    grid-area: content;
+    display: flex;
+    gap: var(--space-64);
+    align-items: center;
+  }
+}
+
+.tech__image {
+  grid-area: image;
+  align-self: stretch;
+  width: 100%;
+  margin-block: var(--space-64) var(--space-32);
+
+  img {
+    width: 100%;
+    height: 100%;
+    min-height: 16.125rem; // 258px
+    object-fit: cover;
+
+    @include mq($bp-tablet) {
+      min-height: 22.3125rem; // 357px
+    }
+  }
+
+  @include mq($bp-desktop) {
+    align-self: center;
+    margin: 0;
+
+    img {
+      height: 37.5rem; // 600px
+      min-height: 0;
+    }
+  }
+}
+
+.tech-numbers {
+  grid-area: numbers;
+  display: flex;
+  gap: var(--space-16);
+
+  @include mq($bp-desktop) {
+    flex-direction: column;
+    gap: var(--space-32);
+  }
+}
+
+.tech-numbers__number {
+  display: grid;
+  place-items: center;
+  width: 2.5rem; // 40px
+  aspect-ratio: 1;
+  color: var(--color-white);
+  border: 1px solid var(--color-white-25);
+  border-radius: 50%;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background-color 0.2s;
+
+  @include type.serif(1.125rem);
+
+  @include mq($bp-tablet) {
+    width: 3.5rem; // 56px
+    font-size: 1.5rem;
+  }
+
+  @include mq($bp-desktop) {
+    width: 5rem; // 80px
+    font-size: 2rem;
+  }
+
+  &:hover {
+    border-color: var(--color-white);
+  }
+
+  &[aria-selected='true'] {
+    color: var(--color-blue-900);
+    background-color: var(--color-white);
+    border-color: var(--color-white);
+  }
+}
+
+.tech__panel {
+  grid-area: panel;
+  display: grid;
+  gap: var(--space-16);
+  max-width: 32rem; // 512px
+  margin-block-start: var(--space-40);
+  margin-inline: var(--gutter);
+
+  @include mq($bp-desktop) {
+    gap: var(--space-24);
+    max-width: 40rem; // 640px
+    margin: 0;
+  }
+}
+
+.tech__heading {
+  display: grid;
+  gap: var(--space-16);
+  color: var(--color-white);
+}
+
+.tech__eyebrow {
+  opacity: 0.5;
+
+  @include type.serif(1.125rem);
+
+  @include mq($bp-tablet) {
+    font-size: 1.5rem;
+  }
+
+  @include mq($bp-desktop) {
+    font-size: 2rem;
+  }
+}
+
+.tech__name {
+  @include type.serif(1.5rem);
+
+  @include mq($bp-tablet) {
+    font-size: 2.5rem;
+  }
+
+  @include mq($bp-desktop) {
+    font-size: 3.5rem;
+  }
+}
