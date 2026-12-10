@@ -109,7 +109,7 @@
   aspect-ratio: 1;
   background-color: var(--color-white);
   border-radius: 50%;
-  opacity: 0.174;
+  opacity: 0.36; // design 17%; raised to 3:1 against the photo (WCAG 1.4.11)
   transition: opacity 0.2s;
 
   @include mq($bp-desktop) {
@@ -117,7 +117,7 @@
   }
 
   &:hover {
-    opacity: 0.5;
+    opacity: 0.75;
   }
 
   &[aria-selected='true'] {
