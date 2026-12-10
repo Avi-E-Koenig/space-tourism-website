@@ -1,0 +1,61 @@
+@use '../global/tokens' as *;
+@use '../global/type';
+
+// Glass panel with the four section links (tablet and desktop).
+// The current page has a white bar under it; hover shows a half-white bar.
+.primary-nav {
+  display: none;
+
+  @include mq($bp-tablet) {
+    display: block;
+    flex: 1;
+    padding-inline: var(--space-40);
+    background-color: var(--color-white-05);
+    backdrop-filter: blur(40px);
+  }
+
+  @include mq($bp-desktop) {
+    min-width: 41.5rem; // 664px
+    padding-inline: var(--space-64);
+  }
+}
+
+.primary-nav__list {
+  --cluster-gap: var(--space-48);
+
+  justify-content: flex-end;
+}
+
+.primary-nav__link {
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
+  min-height: 6rem; // 96px
+  color: var(--color-white);
+  border-block: 3px solid transparent;
+  transition: border-color 0.2s;
+
+  @include type.condensed(1rem, 0.125rem);
+
+  &:hover {
+    border-block-end-color: var(--color-white-50);
+  }
+
+  &[aria-current='page'] {
+    border-block-end-color: var(--color-white);
+  }
+}
+
+// "00", "01"…: decorative, hidden on tablet
+.nav-index {
+  font-weight: 700;
+  letter-spacing: 0.169rem; // 2.7px
+
+  .primary-nav & {
+    display: none;
+
+    @include mq($bp-desktop) {
+      display: inline;
+    }
+  }
+}

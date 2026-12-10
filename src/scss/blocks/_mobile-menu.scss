@@ -1,0 +1,64 @@
+@use '../global/tokens' as *;
+@use '../global/type';
+
+// Mobile menu: a modal <dialog> sliding in from the right as a glass panel.
+.mobile-menu {
+  inset: 0 0 0 auto;
+  width: min(15.875rem, 100%); // 254px
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0 0 0 var(--space-32);
+  margin: 0;
+  color: var(--color-white);
+  background-color: #0b0d1726;
+  border: 0;
+  backdrop-filter: blur(40px);
+
+  // Flex so the close button's margin doesn't collapse into the list's
+  // (only when open: setting display on a closed dialog would show it)
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &::backdrop {
+    background: transparent;
+  }
+
+  @include mq($bp-tablet) {
+    display: none;
+  }
+}
+
+.mobile-menu__close {
+  display: grid;
+  place-items: center;
+  padding: var(--space-8);
+  margin-block: var(--space-24);
+  margin-inline: auto var(--space-16);
+  align-self: flex-end;
+}
+
+.mobile-menu__list {
+  display: grid;
+  gap: var(--space-32);
+  margin-block-start: var(--space-48);
+}
+
+.mobile-menu__link {
+  display: flex;
+  gap: var(--space-12);
+  border-inline-end: 3px solid transparent;
+  transition: border-color 0.2s;
+
+  @include type.condensed(1rem, 0.125rem);
+
+  &:hover {
+    border-inline-end-color: var(--color-white-50);
+  }
+
+  &[aria-current='page'] {
+    border-inline-end-color: var(--color-white);
+  }
+}

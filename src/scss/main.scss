@@ -9,3 +9,6 @@
 @use 'compositions/flow';
 @use 'utilities/visually-hidden';
 @use 'blocks/page';
+@use 'blocks/site-header';
+@use 'blocks/primary-nav';
+@use 'blocks/mobile-menu';

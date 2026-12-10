@@ -1,0 +1,66 @@
+@use '../global/tokens' as *;
+
+// Logo, a decorative line (desktop), and the glass nav panel or menu button.
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-24);
+
+  @include mq($bp-tablet) {
+    padding: 0;
+  }
+
+  @include mq($bp-desktop) {
+    padding-block-start: var(--space-40);
+  }
+}
+
+.site-header__logo {
+  flex-shrink: 0;
+
+  img {
+    width: 2.5rem;
+    max-width: none; // fixed-size logo must not shrink at 200% text
+    height: 2.5rem;
+  }
+
+  @include mq($bp-tablet) {
+    margin-inline: var(--space-40);
+
+    img {
+      width: 3rem;
+      height: 3rem;
+    }
+  }
+
+  @include mq($bp-desktop) {
+    margin-inline: var(--space-64);
+  }
+}
+
+// 1px line that runs from the logo into the nav panel (overlaps it by 32px)
+.site-header__line {
+  display: none;
+
+  @include mq($bp-desktop) {
+    position: relative;
+    z-index: 1;
+    display: block;
+    flex: 1;
+    height: 1px;
+    margin-inline-end: calc(-1 * var(--space-32));
+    background-color: var(--color-white-25);
+  }
+}
+
+.site-header__menu-button {
+  display: grid;
+  place-items: center;
+  padding: var(--space-8);
+  margin: calc(-1 * var(--space-8));
+
+  @include mq($bp-tablet) {
+    display: none;
+  }
+}
