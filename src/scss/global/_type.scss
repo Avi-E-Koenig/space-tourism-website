@@ -1,0 +1,27 @@
+// Text presets from the Figma styles. Mixins only (no CSS output): blocks
+// include the preset they need, and the size changes per breakpoint where
+// the design changes it.
+
+@mixin serif($size) {
+  font-family: var(--font-serif);
+  font-size: $size;
+  font-weight: 400;
+  line-height: normal; // Figma text boxes use the font's own line height
+  text-transform: uppercase;
+}
+
+@mixin condensed($size, $tracking) {
+  font-family: var(--font-condensed);
+  font-size: $size;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: $tracking;
+  text-transform: uppercase;
+}
+
+// Preset 9: body copy
+@mixin body($size) {
+  font-family: var(--font-sans);
+  font-size: $size;
+  line-height: 1.8;
+}

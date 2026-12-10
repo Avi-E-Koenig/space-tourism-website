@@ -1,0 +1,18 @@
+@use '../global/tokens' as *;
+
+// Exception: each section has its own photo background, per breakpoint.
+$pages: home, destination, crew, technology;
+
+@each $page in $pages {
+  [data-page='#{$page}'] {
+    background-image: url('/assets/#{$page}/background-#{$page}-mobile.jpg');
+
+    @include mq($bp-tablet) {
+      background-image: url('/assets/#{$page}/background-#{$page}-tablet.jpg');
+    }
+
+    @include mq($bp-desktop) {
+      background-image: url('/assets/#{$page}/background-#{$page}-desktop.jpg');
+    }
+  }
+}

@@ -1,0 +1,5 @@
+// Centred content column, 1110px wide on desktop, with side gutters below that.
+.wrapper {
+  width: min(var(--content-max), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}

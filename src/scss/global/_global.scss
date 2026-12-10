@@ -1,0 +1,32 @@
+@use 'tokens' as *;
+@use 'type';
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100svh;
+  color: var(--color-blue-300);
+  background-color: var(--color-blue-900);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+  @include type.body(0.9375rem);
+
+  @include mq($bp-tablet) {
+    font-size: 1rem;
+  }
+
+  @include mq($bp-desktop) {
+    font-size: 1.125rem;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 4px;
+}

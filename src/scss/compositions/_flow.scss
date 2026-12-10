@@ -1,0 +1,4 @@
+// Vertical rhythm between siblings; the gap comes from --flow-space.
+.flow > * + * {
+  margin-block-start: var(--flow-space, 1em);
+}

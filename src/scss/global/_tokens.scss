@@ -1,0 +1,47 @@
+// Design tokens from the Figma variables (Design System page).
+// Sass holds the breakpoints (media queries can't read custom properties);
+// everything else is exposed as custom properties on :root.
+
+$bp-tablet: 48em; // 768px
+$bp-desktop: 64em; // 1024px
+
+@mixin mq($bp) {
+  @media (width >= $bp) {
+    @content;
+  }
+}
+
+:root {
+  --color-blue-900: #0b0d17;
+  --color-blue-300: #d0d6f9;
+  --color-white: #fff;
+  --color-white-50: #ffffff80; // nav hover bar
+  --color-white-25: #ffffff40; // header line, inactive dots
+  --color-white-10: #ffffff1a; // EXPLORE hover ring
+  --color-white-05: #ffffff0d; // glass nav panel
+
+  --font-serif: 'Bellefair', serif;
+  --font-sans: 'Barlow', sans-serif;
+  --font-condensed: 'Barlow Condensed', sans-serif;
+
+  --space-2: 0.125rem;
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-40: 2.5rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+  --space-80: 5rem;
+  --space-96: 6rem;
+  --space-128: 8rem;
+
+  --content-max: 69.375rem; // 1110px
+  --gutter: var(--space-24);
+
+  @include mq($bp-tablet) {
+    --gutter: var(--space-40);
+  }
+}
