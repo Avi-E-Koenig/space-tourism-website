@@ -1,0 +1,29 @@
+@use '../global/tokens' as *;
+@use '../global/type';
+
+// "01 PICK YOUR DESTINATION": the section number is decorative (aria-hidden).
+// Centred on mobile, left-aligned from tablet.
+.page-title {
+  display: flex;
+  gap: var(--space-24);
+  justify-content: center;
+  color: var(--color-white);
+
+  @include type.condensed(1rem, 0.15em);
+
+  @include mq($bp-tablet) {
+    justify-content: flex-start;
+    font-size: 1.25rem;
+  }
+
+  @include mq($bp-desktop) {
+    font-size: 1.75rem;
+    letter-spacing: 0.25rem;
+  }
+}
+
+.page-title__index {
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  opacity: 0.25;
+}

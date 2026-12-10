@@ -10,6 +10,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
     <title>Destination | Space tourism</title>
     <script type="module" src="./src/main.ts"></script>
+    <script type="module" src="./src/destination.ts"></script>
   </head>
   <body data-page="destination">
     <header class="site-header">
@@ -74,8 +75,88 @@
         </nav>
       </dialog>
     </header>
-    <main id="main">
-      <!-- Destination content -->
+    <main id="main" class="destination wrapper">
+      <h1 class="page-title">
+        <span class="page-title__index" aria-hidden="true">01</span>Pick your destination
+      </h1>
+      <div class="destination__layout">
+        <picture class="destination__image">
+          <source type="image/webp" srcset="./assets/destination/image-moon.webp" />
+          <img src="./assets/destination/image-moon.png" alt="Moon" width="445" height="445" />
+        </picture>
+        <div class="destination__info">
+          <div class="destination-tabs cluster" role="tablist" aria-label="Destinations" data-tabs>
+            <button
+              class="destination-tabs__tab"
+              id="tab-moon"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="destination-panel"
+            >
+              Moon
+            </button>
+            <button
+              class="destination-tabs__tab"
+              id="tab-mars"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="destination-panel"
+              tabindex="-1"
+            >
+              Mars
+            </button>
+            <button
+              class="destination-tabs__tab"
+              id="tab-europa"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="destination-panel"
+              tabindex="-1"
+            >
+              Europa
+            </button>
+            <button
+              class="destination-tabs__tab"
+              id="tab-titan"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="destination-panel"
+              tabindex="-1"
+            >
+              Titan
+            </button>
+          </div>
+          <div
+            class="destination__panel"
+            id="destination-panel"
+            role="tabpanel"
+            aria-labelledby="tab-moon"
+            tabindex="0"
+            data-panel
+          >
+            <h2 class="destination__name" data-field="name">Moon</h2>
+            <p class="destination__description" data-field="description">
+              See our planet as you’ve never seen it before. A perfect relaxing trip away to help
+              regain perspective and come back refreshed. While you’re there, take in some history
+              by visiting the Luna 2 and Apollo 11 landing sites.
+            </p>
+            <dl class="destination__stats">
+              <div class="destination__stat">
+                <dt>Avg. distance</dt>
+                <dd data-field="distance">384,400 km</dd>
+              </div>
+              <div class="destination__stat">
+                <dt>Est. travel time</dt>
+                <dd data-field="travel">3 days</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
     </main>
   </body>
 </html>
