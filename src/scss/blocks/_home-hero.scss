@@ -97,13 +97,18 @@
 
   @include type.serif(1.125rem);
 
+  // The ring shows the hover; mobile keeps the text solid because its
+  // 18px faded text would be 3.6:1 (32px large text from tablet passes)
   &:hover {
-    color: rgb(11 13 23 / 50%);
     box-shadow: 0 0 0 var(--ring, 2.75rem) var(--color-white-10);
   }
 
   @include mq($bp-tablet) {
     --ring: 5.5rem; // 88px
+
+    &:hover {
+      color: rgb(11 13 23 / 50%);
+    }
 
     width: 272px;
     font-size: 2rem;
