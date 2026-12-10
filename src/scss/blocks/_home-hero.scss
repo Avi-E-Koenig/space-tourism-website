@@ -59,10 +59,11 @@
   display: block;
   color: var(--color-white);
 
-  @include type.serif(5rem);
+  // Capped by the viewport so it still fits on a phone at 200% text size
+  @include type.serif(min(5rem, 22vw));
 
   @include mq($bp-tablet) {
-    font-size: 9rem; // 144px
+    font-size: min(9rem, 22vw); // 144px
   }
 }
 
@@ -85,7 +86,7 @@
 .explore {
   display: grid;
   place-items: center;
-  width: 9rem; // 144px
+  width: 144px; // px: the circle stays its size at 200% text
   aspect-ratio: 1;
   color: var(--color-blue-900);
   background-color: var(--color-white);
@@ -104,7 +105,7 @@
   @include mq($bp-tablet) {
     --ring: 5.5rem; // 88px
 
-    width: 17rem; // 272px
+    width: 272px;
     font-size: 2rem;
   }
 }

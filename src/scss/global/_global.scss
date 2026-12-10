@@ -8,6 +8,7 @@ html {
 body {
   display: grid;
   grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr); // long words can't widen the page
   min-height: 100svh;
   color: var(--color-blue-300);
   background-color: var(--color-blue-900);

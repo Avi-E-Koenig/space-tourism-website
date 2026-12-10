@@ -22,18 +22,18 @@
 .tech__layout {
   display: grid;
   flex: 1;
-  grid-template-areas:
-    'image'
-    'numbers'
-    'panel';
-  grid-template-rows: 1fr auto auto;
+  grid-template:
+    'image' 1fr
+    'numbers' auto
+    'panel' auto / minmax(0, 1fr);
   justify-items: center;
   text-align: center;
 
   // Left edge lines up with the 1110px content column; the photo bleeds
-  // right. The text side never gets narrower than 635px (as in the design).
+  // right. The text side never gets narrower than 635px (as in the design;
+  // px so 200% text wraps inside it instead of pushing the photo off).
   @include mq($bp-desktop) {
-    grid-template: 'content image' auto / minmax(39.6875rem, 1fr) minmax(0, 1fr);
+    grid-template: 'content image' auto / minmax(635px, 1fr) minmax(0, 1fr);
     column-gap: var(--space-32);
     align-items: center;
     padding-inline-start: max(var(--gutter), (100% - var(--content-max)) / 2);

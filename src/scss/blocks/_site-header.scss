@@ -19,18 +19,19 @@
 .site-header__logo {
   flex-shrink: 0;
 
+  // px: an image, it doesn't grow with the text size
   img {
-    width: 2.5rem;
+    width: 40px;
     max-width: none; // fixed-size logo must not shrink at 200% text
-    height: 2.5rem;
+    height: 40px;
   }
 
   @include mq($bp-tablet) {
     margin-inline: var(--space-40);
 
     img {
-      width: 3rem;
-      height: 3rem;
+      width: 48px;
+      height: 48px;
     }
   }
 

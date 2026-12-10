@@ -60,13 +60,11 @@
 .destination__info {
   display: grid;
   gap: var(--space-24);
-  justify-items: center;
   width: 100%;
   max-width: 32.125rem; // 514px
 
   @include mq($bp-desktop) {
     gap: var(--space-40);
-    justify-items: start;
     max-width: 27.8125rem; // 445px
   }
 }
@@ -75,6 +73,10 @@
   --cluster-gap: var(--space-32);
 
   justify-content: center;
+
+  @include mq($bp-desktop) {
+    justify-content: flex-start;
+  }
 }
 
 .destination-tabs__tab {
@@ -117,15 +119,16 @@
   margin-block-end: calc(var(--space-16) - var(--space-24)); // 16px to the description
   color: var(--color-white);
 
-  @include type.serif(3.5rem);
+  // Capped by the viewport so "EUROPA" fits at 200% text
+  @include type.serif(min(3.5rem, 15vw));
 
   @include mq($bp-tablet) {
-    font-size: 5rem;
+    font-size: min(5rem, 10.5vw);
   }
 
   @include mq($bp-desktop) {
     margin-block-end: calc(var(--space-16) - var(--space-40));
-    font-size: 6rem;
+    font-size: min(6rem, 6.7vw);
   }
 }
 

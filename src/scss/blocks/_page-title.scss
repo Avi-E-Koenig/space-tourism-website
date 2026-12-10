@@ -7,6 +7,7 @@
   display: flex;
   gap: var(--space-24);
   justify-content: center;
+  overflow-wrap: anywhere; // "DESTINATION" at 200% text on a 320px phone
   color: var(--color-white);
 
   @include type.condensed(1rem, 0.15em);

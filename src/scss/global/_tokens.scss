@@ -39,9 +39,10 @@ $bp-desktop: 64em; // 1024px
   --space-128: 8rem;
 
   --content-max: 69.375rem; // 1110px
-  --gutter: var(--space-24);
+  // Side insets in px so 200% text doesn't squeeze phone layouts
+  --gutter: 24px;
 
   @include mq($bp-tablet) {
-    --gutter: var(--space-40);
+    --gutter: 40px;
   }
 }

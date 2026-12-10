@@ -15,7 +15,7 @@
   }
 
   @include mq($bp-desktop) {
-    min-width: 41.5rem; // 664px
+    min-width: 664px; // px: at 200% text the links wrap instead
     padding-inline: var(--space-64);
   }
 }
