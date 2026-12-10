@@ -1,0 +1,7 @@
+dist
+node_modules
+package-lock.json
+figma
+design
+README-template.md
+AGENTS.md
