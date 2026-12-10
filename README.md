@@ -112,6 +112,8 @@ The path's performance article asks for lean CSS and a Lighthouse check:
 - Specificity stays flat: single classes and attribute exceptions, no IDs, no descendant chains deeper than a block and its image.
 - Content images are WebP with a PNG fallback; background photos load one size per breakpoint.
 - Fonts are self-hosted and only the Latin subset is imported, which also keeps the other subsets' `@font-face` rules out of the CSS.
+- The four font files are preloaded. Lighthouse first measured a layout shift of 0.10 on desktop, all of it text reflowing when the fonts swapped in; with the preloads it is 0. The `href`s point into `node_modules`, and Vite rewrites them to the same fingerprinted files the CSS uses.
+- Lighthouse on the live site: 100 for performance, accessibility, best practices and SEO on all four pages, mobile and desktop.
 
 ### Where I changed the design, and why
 
@@ -144,6 +146,7 @@ From tablet up, EXPLORE's hover text keeps the design's 50% fade: at 32px it is 
 - Behaviour tests in Chromium, Firefox and WebKit: on all three tab pages the arrow keys (vertical on desktop for technology), Home/End, wrapping, roving `tabindex`, clicks and the panel's label; images load after each switch; the menu opens and closes with Escape (focus back on the button), the close button, a click outside and on widening to tablet; menu links and EXPLORE navigate.
 - axe-core (WCAG 2.2 A/AA and best practices): no violations on all four pages at 375px, 768px and 1440px. axe can't measure text over photos, so I measured those from screenshots: against the brightest pixel behind it, the body text is 6:1 or more on the destination, crew and technology pages; on the home page a few stars behind the paragraph are brighter, but 95% of its background gives 13:1 or more.
 - A sweep of the home page from 320px to 1920px in Chromium, Firefox and WebKit, with landscape phones, 200% and 400% zoom and 20px and 32px root fonts, plus every page from 320px to 1440px at a 32px root font: no sideways scroll and no covered links.
+- Lighthouse (mobile and desktop) on the live site: 100 in every category on every page.
 - html-validate, Stylelint, Prettier and `tsc`: no errors.
 
 ### Continued development
