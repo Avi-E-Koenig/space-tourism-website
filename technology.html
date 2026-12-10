@@ -7,6 +7,28 @@
       name="description"
       content="Space launch 101: the launch vehicle, spaceport and space capsule explained."
     />
+    <!-- Preload the fonts above the fold so they swap in before first paint (no layout shift) -->
+    <link
+      rel="preload"
+      href="./node_modules/@fontsource/bellefair/files/bellefair-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./node_modules/@fontsource/barlow/files/barlow-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
     <title>Technology | Space tourism</title>
     <script type="module" src="./src/main.ts"></script>
