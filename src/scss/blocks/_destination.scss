@@ -7,7 +7,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-24);
-  padding-block: var(--space-24) var(--space-48);
+  padding-block: var(--space-24);
 
   @include mq($bp-tablet) {
     padding-block: var(--space-40);
@@ -41,18 +41,17 @@
   flex: 1;
   place-items: center;
 
+  // No margins: the image box grows into the leftover height and centres
+  // the planet in it, as in the design
   img {
     width: 9.375rem; // 150px
-    margin-block: var(--space-24);
 
     @include mq($bp-tablet) {
       width: 18.75rem; // 300px
-      margin-block: var(--space-32) var(--space-48);
     }
 
     @include mq($bp-desktop) {
       width: 30rem; // 480px
-      margin-block: 0;
     }
   }
 }
@@ -62,6 +61,13 @@
   gap: var(--space-24);
   width: 100%;
   max-width: 32.125rem; // 514px
+
+  // Tablet: the image and the info each take half the height and centre in
+  // it, as the design's two flex-grow boxes do
+  @include mq($bp-tablet) {
+    flex: 1;
+    align-content: center;
+  }
 
   @include mq($bp-desktop) {
     gap: var(--space-40);
@@ -80,6 +86,10 @@
 }
 
 .destination-tabs__tab {
+  // Text at the top of the 32px tab, the underline at its bottom (a button
+  // would centre it)
+  display: flex;
+  align-items: flex-start;
   height: 2rem;
   color: var(--color-blue-300);
   border-block-end: 3px solid transparent;
