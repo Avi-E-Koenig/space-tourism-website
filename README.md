@@ -80,7 +80,7 @@ The starter ships one HTML file per tab (four destinations, four crew members, t
 - Each page's HTML still contains its first tab's content, so the page reads correctly before the script runs and without it.
 - `data.json` paths point at the source images (`./assets/…`). Vite only fingerprints files it sees imported, so `src/images.ts` globs the content images with `import.meta.glob` and maps each data path to its built URL.
 
-The header is repeated in the four HTML files. With four static pages that was simpler than adding a templating step to the build.
+The header lives once, in `src/partials/header.html`. A small Vite plugin in `vite.config.ts` swaps each page's `<!-- header -->` marker for it and adds `aria-current="page"` to that page's link in both navs, so a nav change is one edit instead of eight hand edits that must agree. (My first version copied the header into all four files; a community review pointed out the cost.)
 
 ### How the CSS is organised: CUBE CSS in Sass
 
@@ -95,6 +95,8 @@ The header is repeated in the four HTML files. With four static pages that was s
 ### The tabs
 
 All three switchers follow the [WAI-ARIA tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) with automatic activation, from one module (`src/tabs.ts`): arrow keys move and select (wrapping), Home and End jump to the ends, a roving `tabindex` keeps the tablist one Tab stop, and the panel is labelled by the selected tab. The module only manages tab state and calls back with the index; each page's script fills its panel from `data.json`.
+
+Each tab also has a URL hash (`destination.html#titan`, `crew.html#victor-glover`): selecting a tab replaces the hash with `history.replaceState`, so switching doesn't fill the Back history, and a hash on load selects its tab, so a shared link opens on that record. The photos have `alt=""`: the panel heading already names the record, so an alt would make screen readers say it twice.
 
 - **Destination**: text tabs.
 - **Crew**: the dots have no visible text, so each holds visually hidden text with the role and name ("Commander Douglas Hurley").
@@ -156,7 +158,6 @@ From tablet up, EXPLORE's hover text keeps the design's 50% fade: at 32px it is 
 ### Continued development
 
 - Animate the tab content change with view transitions, respecting reduced motion.
-- Try the header as a single partial with a Vite HTML plugin once a site has more pages.
 
 ### AI Collaboration
 
