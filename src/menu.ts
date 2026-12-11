@@ -10,8 +10,13 @@ const tablet = window.matchMedia('(min-width: 48em)');
 if (dialog && openButton && closeButton) {
   openButton.hidden = false;
 
-  openButton.addEventListener('click', () => dialog.showModal());
+  openButton.addEventListener('click', () => {
+    dialog.showModal();
+    openButton.setAttribute('aria-expanded', 'true');
+  });
   closeButton.addEventListener('click', () => dialog.close());
+  // Every way of closing (button, Escape, backdrop, resize) ends in 'close'
+  dialog.addEventListener('close', () => openButton.setAttribute('aria-expanded', 'false'));
 
   // The panel fills the dialog box, so a click on the dialog element itself
   // landed on its ::backdrop, the page to the left of the panel

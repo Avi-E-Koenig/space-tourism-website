@@ -71,10 +71,18 @@
           </li>
         </ul>
       </nav>
-      <button class="site-header__menu-button" type="button" data-menu-open hidden>
+      <button
+        class="site-header__menu-button"
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="menu"
+        aria-expanded="false"
+        data-menu-open
+        hidden
+      >
         <img src="./assets/shared/icon-hamburger.svg" alt="Open menu" width="24" height="21" />
       </button>
-      <dialog class="mobile-menu" data-menu aria-label="Menu">
+      <dialog class="mobile-menu" id="menu" data-menu aria-label="Menu">
         <button class="mobile-menu__close" type="button" data-menu-close>
           <img src="./assets/shared/icon-close.svg" alt="Close menu" width="20" height="21" />
         </button>
