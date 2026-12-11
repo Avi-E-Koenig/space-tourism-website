@@ -46,16 +46,8 @@
   }
 }
 
-// "00", "01"…: decorative, hidden on tablet
+// "00", "01"…: the bold page numbers (desktop and tablet, as in the design)
 .nav-index {
   font-weight: 700;
   letter-spacing: 0.169rem; // 2.7px
-
-  .primary-nav & {
-    display: none;
-
-    @include mq($bp-desktop) {
-      display: inline;
-    }
-  }
 }
