@@ -44,7 +44,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Solution URL: [Space tourism: Vite multi-page, Sass + CUBE CSS, APG tabs from JSON](https://www.frontendmentor.io/solutions/space-tourism-vite-multi-page-sass-cube-css-apg-tabs-from-json-k06rAfewPl)
 - Repository URL: [github.com/Avi-E-Koenig/space-tourism-website](https://github.com/Avi-E-Koenig/space-tourism-website)
 - Live Site URL: [avi-e-koenig.github.io/space-tourism-website](https://avi-e-koenig.github.io/space-tourism-website/)
 
