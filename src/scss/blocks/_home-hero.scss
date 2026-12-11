@@ -19,7 +19,8 @@
 
   @include mq($bp-desktop) {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 33.75rem));
+    grid-template-columns: minmax(0, 35rem) minmax(0, 33.75rem);
+    column-gap: 0; // space-between spreads them; a gap would shrink the text
     place-content: end space-between;
     align-items: center;
     text-align: start;
@@ -35,8 +36,11 @@
     max-width: 32rem; // 512px
   }
 
+  // 560px, not the design's 540: the browser sets Barlow about 4% wider
+  // than Figma, and at 540px the paragraph wrapped to 4 lines instead of 3,
+  // lifting the whole block. Left-aligned, so the extra width doesn't show.
   @include mq($bp-desktop) {
-    max-width: 33.75rem;
+    max-width: 35rem;
   }
 }
 
