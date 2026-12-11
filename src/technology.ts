@@ -25,7 +25,6 @@ if (tablist && panel && portrait && img) {
     if (!item) return;
     portrait.srcset = assetUrl(item.images.portrait);
     img.src = assetUrl(item.images.landscape);
-    img.alt = item.name;
     field('name').textContent = item.name;
     field('description').textContent = item.description;
     panel.setAttribute('aria-labelledby', tabs[index]!.id);

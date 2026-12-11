@@ -18,7 +18,6 @@ if (tablist && panel && webp && img) {
     if (!member) return;
     webp.srcset = assetUrl(member.images.webp);
     img.src = assetUrl(member.images.png);
-    img.alt = member.name;
     field('role').textContent = member.role;
     field('name').textContent = member.name;
     field('bio').textContent = member.bio;

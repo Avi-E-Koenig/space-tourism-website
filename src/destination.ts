@@ -19,7 +19,6 @@ if (tablist && panel && webp && img) {
     if (!destination) return;
     webp.srcset = assetUrl(destination.images.webp);
     img.src = assetUrl(destination.images.png);
-    img.alt = destination.name;
     field('name').textContent = destination.name;
     field('description').textContent = destination.description;
     field('distance').textContent = destination.distance;
