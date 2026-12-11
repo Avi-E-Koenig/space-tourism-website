@@ -124,6 +124,8 @@ Each change fixes a measured WCAG AA failure; everything else matches the Figma 
 | Inactive crew dots (controls need 3:1) | white at 17% | 1.6–1.8:1 | white at 36% | 3.25–3.36:1 |
 | EXPLORE hover text on mobile (18px) | navy at 50% on white | 3.64:1 | navy, unchanged | 19.4:1 |
 
+The crew and technology photos are cropped differently in the Figma file than the starter images (the crew portraits are 514×700 against a 447×560 frame, and the launch vehicle landscape is a tighter shot), so those photos sit up to 20px off and the rocket looks closer on mobile and tablet. The boxes match the design.
+
 From tablet up, EXPLORE's hover text keeps the design's 50% fade: at 32px it is large text, where 3:1 is enough. The faint "01"-style section numbers in the page titles stay at the design's 25%: they repeat the nav's numbering and are hidden from screen readers, so they're decorative.
 
 ### What I learned
@@ -139,7 +141,9 @@ From tablet up, EXPLORE's hover text keeps the design's 50% fade: at 32px it is 
 - **The mobile menu's list sat 24px too high.** The close button's bottom margin and the list's top margin collapsed into one. Making the open dialog a flex column stops the collapse, but only `dialog[open]` may get `display: flex`; setting it on the closed dialog would show it.
 - **At 200% text size every page scrolled sideways.** Boxes sized in `rem` (the gutters, the EXPLORE circle, the desktop nav's minimum width) doubled with the text. They're now `px`, the big titles are capped with `min(…, vw)`, and the one-column grids use `minmax(0, 1fr)` so a long word can't widen the page.
 - **The crew design adds space that isn't there.** Its bio text box ends in one or two empty lines, which push the dots down; the dots' top margin reproduces that gap.
-- **The home text wraps one line later than the design.** Figma's Barlow sets the paragraph narrower than the Fontsource build (555px against 540px for the first line), so the paragraph is four lines instead of three at 1440px. The box widths match the design.
+- **The home text wrapped one line later than the design.** The browser sets Barlow about 4% wider than Figma (the first line is 532px in Figma, 555px here), so at the design's 540px the paragraph took four lines and the bottom-aligned block rose 35px. The desktop text column is 560px; it's left-aligned, so the extra width doesn't show.
+- **A `<source>` took up space.** Browsers render `<source>` as inline, so inside a grid `<picture>` it became an empty first row and pushed the tablet planet 21px off centre. It only chooses the file, so the reset hides it.
+- **Pixel-diffing against Figma found what measuring boxes missed.** I exported each frame from the Figma file and overlaid a screenshot of the build at the same size: that showed the tablet nav numbers I had hidden, the tab labels sitting lower than the design, and the layouts that grow into the leftover height rather than using fixed margins.
 
 ### Checks
 
