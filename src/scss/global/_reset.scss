@@ -18,6 +18,12 @@ svg {
   height: auto;
 }
 
+// Browsers render <source> as inline: in a grid or flex <picture> it becomes
+// an empty item that takes a row. It only picks the file, so take it out.
+source {
+  display: none;
+}
+
 // Every list on these pages is a nav list, never bullets
 ul {
   list-style: none;
