@@ -47,6 +47,9 @@
     align-content: center;
     align-self: stretch;
     max-width: 40rem; // 640px
+    // The design's bio box ends in a blank line, which lifts the centred
+    // text by half its height
+    padding-block-end: 2.25rem; // 36px
   }
 }
 
@@ -92,10 +95,10 @@
 
   // The design's bio box ends with blank lines (2 on mobile, 1 on tablet),
   // which push the dots down: 24px gap + the blank lines
-  margin-block-start: 4.875rem; // 78px
+  margin-block-start: 5rem; // 80px
 
   @include mq($bp-tablet) {
-    margin-block-start: 3.75rem; // 60px
+    margin-block-start: 3.4375rem; // 55px
   }
 
   @include mq($bp-desktop) {
