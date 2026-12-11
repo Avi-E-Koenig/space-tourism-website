@@ -3,7 +3,7 @@
 // The tabs stack vertically on desktop, so their arrow keys change too.
 import data from '../data.json';
 import { assetUrl } from './images';
-import { initTabs } from './tabs';
+import { initTabs, slug } from './tabs';
 
 const tablist = document.querySelector<HTMLElement>('[data-tabs]');
 const panel = document.querySelector<HTMLElement>('[data-panel]');
@@ -20,7 +20,9 @@ if (tablist && panel && portrait && img) {
   setOrientation();
   desktop.addEventListener('change', setOrientation);
 
-  initTabs(tablist, (index) => {
+  const slugs = data.technology.map((record) => slug(record.name));
+
+  initTabs(tablist, slugs, (index) => {
     const item = data.technology[index];
     if (!item) return;
     portrait.srcset = assetUrl(item.images.portrait);

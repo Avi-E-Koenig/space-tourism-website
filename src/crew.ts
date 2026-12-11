@@ -2,7 +2,7 @@
 // from data.json.
 import data from '../data.json';
 import { assetUrl } from './images';
-import { initTabs } from './tabs';
+import { initTabs, slug } from './tabs';
 
 const tablist = document.querySelector<HTMLElement>('[data-tabs]');
 const panel = document.querySelector<HTMLElement>('[data-panel]');
@@ -13,7 +13,9 @@ if (tablist && panel && webp && img) {
   const field = (name: string) => panel.querySelector<HTMLElement>(`[data-field="${name}"]`)!;
   const tabs = tablist.querySelectorAll<HTMLElement>('[role="tab"]');
 
-  initTabs(tablist, (index) => {
+  const slugs = data.crew.map((record) => slug(record.name));
+
+  initTabs(tablist, slugs, (index) => {
     const member = data.crew[index];
     if (!member) return;
     webp.srcset = assetUrl(member.images.webp);

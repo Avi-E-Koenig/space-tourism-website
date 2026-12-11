@@ -3,7 +3,18 @@
 // page swaps in onSelect(). Automatic activation: arrow keys move focus and
 // select at once, as the content swap is instant. Roving tabindex keeps the
 // tablist a single Tab stop. Home/End jump to the first/last tab.
-export function initTabs(tablist: HTMLElement, onSelect: (index: number) => void): void {
+//
+// Deep links: each tab gets a URL hash (slugs[i], e.g. #titan). Selecting a
+// tab replaces the hash, and a hash on load or on hashchange selects its tab,
+// so a shared link opens on the right record. replaceState, not pushState:
+// switching tabs shouldn't fill the Back button history.
+export const slug = (text: string): string => text.toLowerCase().trim().replace(/\s+/g, '-');
+
+export function initTabs(
+  tablist: HTMLElement,
+  slugs: readonly string[],
+  onSelect: (index: number) => void,
+): void {
   const tabs = [...tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
   const vertical = () => tablist.getAttribute('aria-orientation') === 'vertical';
 
@@ -17,7 +28,17 @@ export function initTabs(tablist: HTMLElement, onSelect: (index: number) => void
     onSelect(index);
   };
 
-  tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i, false)));
+  const fromHash = () => {
+    const index = slugs.indexOf(decodeURIComponent(location.hash.slice(1)));
+    if (index !== -1) select(index, false);
+  };
+
+  const selectAndLink = (index: number, focus: boolean) => {
+    select(index, focus);
+    history.replaceState(null, '', `#${slugs[index]}`);
+  };
+
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => selectAndLink(i, false)));
 
   tablist.addEventListener('keydown', (event) => {
     const current = tabs.findIndex((tab) => tab === document.activeElement);
@@ -32,6 +53,9 @@ export function initTabs(tablist: HTMLElement, onSelect: (index: number) => void
     else if (event.key === 'End') target = last;
     if (target === null) return;
     event.preventDefault();
-    select(target, true);
+    selectAndLink(target, true);
   });
+
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
 }
